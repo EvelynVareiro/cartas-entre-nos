@@ -1,0 +1,6 @@
+Coloque nesta pasta:
+
+avatar-maria.jpg
+avatar-evelyn.jpg
+
+O site recorta as imagens em círculos automaticamente.

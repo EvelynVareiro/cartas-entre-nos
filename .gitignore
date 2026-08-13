@@ -1,0 +1,4 @@
+# O config.php real contém a senha do banco e não deve ir para o GitHub.
+config.php
+.DS_Store
+Thumbs.db

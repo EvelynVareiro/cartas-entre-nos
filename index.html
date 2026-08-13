@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b2a86">
+  <meta name="description" content="Um espaço simples para as cartas de Maria Luisa e Evelyn.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Cartas entre nós">
+  <meta property="og:description" content="Um espaço simples para as cartas de Maria Luisa e Evelyn.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cartas-simples.png">
+  <title>Cartas entre nós</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['DM Sans', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen" aria-live="polite">
+    <div class="loading-mark"><span></span><span></span></div>
+    <p>Carregando...</p>
+  </div>
+
+  <section id="loginScreen" class="login-screen hidden" aria-labelledby="loginTitle">
+    <div class="login-wrap">
+      <header class="login-heading">
+        <h1 id="loginTitle">Cartas entre nós</h1>
+        <p>Escolha seu perfil.</p>
+      </header>
+
+      <div class="profiles" aria-label="Escolha seu perfil">
+        <button class="profile-card maria" type="button" data-profile="maria">
+          <span class="avatar-wrap">
+            <span class="avatar-fallback">M</span>
+            <img src="assets/avatar-maria.jpg" alt="Foto de Maria Luisa" data-avatar="maria">
+          </span>
+          <span class="profile-copy">
+            <strong>Maria Luisa</strong>
+            <small>Entrar</small>
+          </span>
+        </button>
+
+        <button class="profile-card evelyn" type="button" data-profile="evelyn">
+          <span class="avatar-wrap">
+            <span class="avatar-fallback">E</span>
+            <img src="assets/avatar-evelyn.jpg" alt="Foto de Evelyn" data-avatar="evelyn">
+          </span>
+          <span class="profile-copy">
+            <strong>Evelyn</strong>
+            <small>Entrar</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="login-footnote"><i data-lucide="lock-keyhole"></i><span>Acesso protegido</span></div>
+    </div>
+  </section>
+
+  <div id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <a class="side-brand" href="#" aria-label="Cartas entre nós">
+        <span class="mini-seal"><i data-lucide="heart"></i></span>
+        <span><strong>Cartas</strong><small>entre nós</small></span>
+      </a>
+
+      <div class="side-profile">
+        <span class="mini-avatar">
+          <span class="avatar-fallback" id="sideInitial">E</span>
+          <img id="sideAvatar" alt="Seu avatar">
+        </span>
+        <span><small>Bem-vinda,</small><strong id="sideName">Evelyn</strong></span>
+      </div>
+
+      <nav class="side-nav" aria-label="Caixas de cartas">
+        <button class="nav-item active" type="button" data-filter="inbox">
+          <i data-lucide="inbox"></i><span>Recebidas</span><em id="unreadBadge" class="nav-badge hidden">0</em>
+        </button>
+        <button class="nav-item" type="button" data-filter="sent">
+          <i data-lucide="send"></i><span>Enviadas</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="favorites">
+          <i data-lucide="heart"></i><span>Favoritas</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="archived">
+          <i data-lucide="archive"></i><span>Arquivadas</span>
+        </button>
+      </nav>
+
+      <button id="logoutButton" class="logout-button" type="button"><i data-lucide="log-out"></i><span>Trocar perfil</span></button>
+    </aside>
+
+    <header class="mobile-header">
+      <a class="side-brand" href="#"><span class="mini-seal"><i data-lucide="heart"></i></span><span><strong>Cartas</strong><small>entre nós</small></span></a>
+      <button id="mobileLogoutButton" class="icon-button" type="button" aria-label="Trocar perfil"><i data-lucide="log-out"></i></button>
+    </header>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="todayLabel">Nosso cantinho</p>
+          <h2 id="greeting">Boa noite, Evelyn <span>♡</span></h2>
+          <p id="headerMessage">As palavras dela estão esperando por você.</p>
+        </div>
+        <button id="newLetterButton" class="primary-button" type="button"><i data-lucide="pen-line"></i><span>Escrever carta</span></button>
+      </header>
+
+      <section class="stats-grid" aria-label="Resumo das cartas">
+        <article class="stat-card stat-highlight">
+          <span class="stat-icon"><i data-lucide="mail"></i></span>
+          <span><small>Para ler</small><strong id="unreadCount">0</strong></span>
+          <span class="stat-decoration" aria-hidden="true">✦</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon"><i data-lucide="send"></i></span>
+          <span><small>Cartas enviadas</small><strong id="sentCount">0</strong></span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon"><i data-lucide="heart"></i></span>
+          <span><small>Guardadas no coração</small><strong id="favoriteCount">0</strong></span>
+        </article>
+      </section>
+
+      <section class="letters-section" aria-labelledby="sectionTitle">
+        <div class="letters-heading">
+          <div>
+            <p class="section-kicker" id="sectionKicker">Caixa de entrada</p>
+            <h3 id="sectionTitle">Cartas recebidas</h3>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <i data-lucide="search"></i>
+              <span class="sr-only">Buscar cartas</span>
+              <input id="searchInput" type="search" placeholder="Buscar cartas" autocomplete="off">
+            </label>
+            <select id="sortSelect" class="sort-select" aria-label="Ordenar cartas">
+              <option value="newest">Mais recentes</option>
+              <option value="oldest">Mais antigas</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="lettersGrid" class="letters-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <span class="empty-illustration"><i data-lucide="mail-open"></i><span>♡</span></span>
+          <h4 id="emptyTitle">Nenhuma carta por aqui</h4>
+          <p id="emptyText">As cartas aparecerão aqui.</p>
+          <button id="emptyComposeButton" class="soft-button" type="button"><i data-lucide="pen-line"></i> Escrever uma carta</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegação móvel">
+      <button class="active" type="button" data-filter="inbox"><i data-lucide="inbox"></i><span>Recebidas</span><em id="mobileUnreadBadge" class="mobile-badge hidden">0</em></button>
+      <button type="button" data-filter="sent"><i data-lucide="send"></i><span>Enviadas</span></button>
+      <button class="mobile-compose" id="mobileComposeButton" type="button" aria-label="Escrever carta"><i data-lucide="pen-line"></i></button>
+      <button type="button" data-filter="favorites"><i data-lucide="heart"></i><span>Favoritas</span></button>
+      <button type="button" data-filter="archived"><i data-lucide="archive"></i><span>Arquivo</span></button>
+    </nav>
+  </div>
+
+  <div id="passwordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <div class="modal-card password-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+      <div class="password-avatar avatar-wrap">
+        <span class="avatar-fallback" id="passwordInitial">E</span>
+        <img id="passwordAvatar" alt="Avatar do perfil escolhido">
+      </div>
+      <h2 id="passwordTitle">Oi, Evelyn!</h2>
+      <p class="modal-subtitle">Digite sua senha.</p>
+      <form id="loginForm">
+        <label class="field-label" for="passwordInput">Sua senha</label>
+        <div class="password-input-wrap">
+          <i data-lucide="lock-keyhole"></i>
+          <input id="passwordInput" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" placeholder="••••" required>
+          <button id="togglePassword" type="button" aria-label="Mostrar senha"><i data-lucide="eye"></i></button>
+        </div>
+        <p id="loginError" class="form-error hidden" role="alert"></p>
+        <button id="loginSubmit" class="primary-button full-button" type="submit"><span>Entrar</span><i data-lucide="arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="composeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <div class="modal-card compose-card">
+      <header class="compose-header">
+        <div>
+          <p class="eyebrow" id="composeEyebrow">Uma nova lembrança</p>
+          <h2 id="composeTitle">Escrever para <span id="recipientName">Maria Luisa</span></h2>
+        </div>
+        <button class="modal-close static" type="button" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+      </header>
+      <div id="replyReference" class="reply-reference hidden">
+        <i data-lucide="corner-up-left"></i>
+        <div><small>Respondendo à carta</small><strong id="replySubject"></strong></div>
+        <button id="removeReplyLink" type="button" aria-label="Remover vínculo da resposta"><i data-lucide="x"></i></button>
+      </div>
+      <form id="composeForm">
+        <input id="letterIdInput" type="hidden">
+        <input id="parentIdInput" type="hidden">
+        <label class="field-group">
+          <span>Assunto</span>
+          <input id="subjectInput" type="text" maxlength="120" placeholder="Dê um nome para esta lembrança..." required>
+          <small><b id="subjectCount">0</b>/120</small>
+        </label>
+        <label class="field-group body-field">
+          <span>Sua carta</span>
+          <textarea id="bodyInput" maxlength="12000" placeholder="Escreva com o coração..." required></textarea>
+          <small><b id="bodyCount">0</b>/12000</small>
+        </label>
+        <footer class="compose-footer">
+          <p><i data-lucide="sparkles"></i> Suas palavras ficarão guardadas aqui.</p>
+          <div>
+            <button class="text-button" type="button" data-close-modal>Cancelar</button>
+            <button id="sendButton" class="primary-button" type="submit"><i data-lucide="send"></i><span>Enviar carta</span></button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div id="letterModal" class="modal-backdrop letter-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="viewLetterTitle">
+    <div class="letter-modal-card">
+      <button class="modal-close letter-close" type="button" data-close-modal aria-label="Fechar"><i data-lucide="x"></i></button>
+      <article class="opened-letter">
+        <div class="paper-pin" aria-hidden="true"><i data-lucide="heart"></i></div>
+        <header class="opened-letter-header">
+          <div class="letter-from-row">
+            <span class="mini-avatar">
+              <span class="avatar-fallback" id="letterAuthorInitial">M</span>
+              <img id="letterAuthorAvatar" alt="Avatar de quem escreveu">
+            </span>
+            <div><small>De</small><strong id="letterAuthorName">Maria Luisa</strong></div>
+          </div>
+          <time id="letterFullDate"></time>
+        </header>
+        <div id="parentContext" class="parent-context hidden"><i data-lucide="corner-up-left"></i><span>Em resposta a <strong id="parentContextSubject"></strong></span></div>
+        <h2 id="viewLetterTitle"></h2>
+        <div class="flourish"><span></span><i data-lucide="heart"></i><span></span></div>
+        <div id="letterBody" class="letter-body"></div>
+        <div id="editedLabel" class="edited-label hidden"><i data-lucide="pencil"></i> Editada depois do envio</div>
+        <section id="linkedReplies" class="linked-replies hidden">
+          <p class="linked-title"><i data-lucide="messages-square"></i> Respostas ligadas a esta carta</p>
+          <div id="linkedRepliesList"></div>
+        </section>
+        <footer class="opened-letter-footer">
+          <div id="recipientActions" class="recipient-actions hidden">
+            <button id="favoriteLetterButton" class="round-action" type="button"><i data-lucide="heart"></i><span>Favoritar</span></button>
+            <button id="replyLetterButton" class="soft-button" type="button"><i data-lucide="reply"></i> Responder esta carta</button>
+            <button id="markReadButton" class="primary-button" type="button"><i data-lucide="check"></i><span>Pronto, eu li</span></button>
+          </div>
+          <div id="authorStatus" class="author-status hidden"></div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card confirm-card">
+      <span class="confirm-icon"><i data-lucide="trash-2"></i></span>
+      <h2 id="confirmTitle">Remover esta carta?</h2>
+      <p>Ela desaparecerá apenas da sua conta. A outra pessoa continuará com a cópia dela.</p>
+      <div><button class="text-button" type="button" data-close-modal>Cancelar</button><button id="confirmDeleteButton" class="danger-button" type="button">Remover</button></div>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
